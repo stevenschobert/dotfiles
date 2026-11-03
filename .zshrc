@@ -23,6 +23,42 @@ function git_current_branch() {
   echo ${ref#refs/heads/}
 }
 
+# toggle macOS Finder hidden files
+function showhiddenfiles() {
+  sudo defaults write com.apple.Finder AppleShowAllFiles true
+  killall Finder
+}
+function hidehiddenfiles() {
+  defaults write com.apple.Finder AppleShowAllFiles false
+  killall Finder
+}
+
+# runs cloc on subdirs
+function clocdir() {
+  if [[ ! -d "$1" ]]; then
+    echo "Usage: clocdir <path> [cloc options...]" >&2
+    return 1
+  fi
+
+  local target="$1"
+  shift
+
+  local dir
+  for dir in "$target"/*(/N); do
+    echo "\n== ${dir:t} =="
+    cloc "$dir" "$@" --quiet
+  done
+}
+
+# gets the bundle ID from a .app bundle
+function bundleid() {
+  if [[ -z "$1" || ! -f "$1/Contents/Info.plist" ]]; then
+    echo "Usage: bundleid <app-path>" >&2
+    return 1
+  fi
+  /usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$1/Contents/Info.plist"
+}
+
 alias g="git"
 alias gst="git status"
 alias gb="git branch"
