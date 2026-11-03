@@ -33,3 +33,7 @@ export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/b
 # Postgres.app
 export PATH="$PATH:/Applications/Postgres.app/Contents/Versions/latest/bin"
 
+# secrets not in version control
+if [[ -f "$HOME/.zprofile.secrets" ]]; then
+  source "$HOME/.zprofile.secrets"
+fi
