@@ -108,6 +108,7 @@
   " aren't effected, as they use the same `FileType` as quickfix-lists.
   autocmd FileType qf if (getwininfo(win_getid())[0].loclist != 1) | wincmd J | endif
 
+  let &errorformat = '%*[^:]/lua: %f:%l: %m,lua: %f:%l: %m,' . &errorformat
   let &errorformat .= ',%f(%l\,%c):\ error\ %m'
 
 "= Performance ========================================================================
