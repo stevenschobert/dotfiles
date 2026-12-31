@@ -111,6 +111,12 @@
   let &errorformat = '%*[^:]/lua: %f:%l: %m,lua: %f:%l: %m,' . &errorformat
   let &errorformat .= ',%f(%l\,%c):\ error\ %m'
 
+  " custom file extension mappings
+  augroup custom_filetypes
+    autocmd!
+    autocmd BufRead,BufNewFile *.html.elua setfiletype html
+  augroup END
+
 "= Performance ========================================================================
 
   set synmaxcol=200             " turn off syntax on lines longer than 200 chars
